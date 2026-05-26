@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joru Bhavani - AI/ML Developer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        section {
+            background: white;
+            margin: 2rem auto;
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            color: #764ba2;
+            margin-bottom: 1rem;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .skill-card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+        }
+        
+        .skill-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .skill-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+        
+        .project-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+        }
+        
+        .project-header h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-body {
+            padding: 1.5rem;
+        }
+        
+        .project-body p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tag {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        
+        .education {
+            background: white;
+        }
+        
+        .education-item {
+            padding: 1.5rem;
+            border-left: 4px solid #667eea;
+            margin-bottom: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .education-item h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .education-item p {
+            color: #666;
+            margin: 0.3rem 0;
+        }
+        
+        .contact-section {
+            text-align: center;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .contact-link {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .contact-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .certification {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">JB</div>
+        <ul class="nav-links">
+            <li><a onclick="document.getElementById('home').scrollIntoView({behavior: 'smooth'})">Home</a></li>
+            <li><a onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">About</a></li>
+            <li><a onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">Projects</a></li>
+            <li><a onclick="document.getElementById('skills').scrollIntoView({behavior: 'smooth'})">Skills</a></li>
+            <li><a onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Joru Bhavani</h1>
+        <p class="subtitle">AI/ML Developer | Full-Stack Engineer | Problem Solver</p>
+        <div class="cta-buttons">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="container">
+        <h2>About Me</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Who I Am</h3>
+                <p>I'm a B.Tech student in Computer Science (AI & ML) at Sumathi Reddy Institute of Technology for Women, Warangal. Passionate about building intelligent systems that solve real-world problems using Python, Machine Learning, and Web Development.</p>
+                <p style="margin-top: 1rem;">With experience in AI/ML projects, full-stack development, and automation tools, I'm dedicated to creating innovative solutions that make a difference.</p>
+                <h3 style="margin-top: 2rem;">Currently</h3>
+                <p>🎓 <strong>B.Tech in Computer Science (AI & ML)</strong> - Aug 2023 to Apr 2027<br>
+                📍 Warangal, Telangana<br>
+                CGPA: 7.35</p>
+            </div>
+            <div>
+                <h3>Key Highlights</h3>
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 8px;">
+                    <p style="margin-bottom: 1rem;">✨ <strong>3+ ML Projects</strong> Completed</p>
+                    <p style="margin-bottom: 1rem;">💻 <strong>Full-Stack</strong> Web Development</p>
+                    <p style="margin-bottom: 1rem;">🤖 <strong>AI-Based</strong> Systems</p>
+                    <p>🏆 <strong>Certified</strong> in Python & Data Analytics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects" class="container">
+        <h2>Featured Projects</h2>
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>🏥 Multiple Disease Predictor</h3>
+                    <p style="font-size: 0.9rem;">ML-Based Medical Diagnosis System</p>
+                </div>
+                <div class="project-body">
+                    <p>Built a machine learning web application that predicts the likelihood of multiple diseases (Diabetes, Heart Disease) based on medical parameters.</p>
+                    <div class="tech-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">ML</span>
+                        <span class="tag">Streamlit</span>
+                        <span class="tag">MySQL</span>
+                    </div>
+                    <p><strong>Key Features:</strong> Real-time prediction, User input validation, Database integration</p>
+                    <a href="https://github.com/JoruBhavani" class="btn btn-primary" style="font-size: 0.9rem;">View on GitHub</a>
+                </div>
+            </div>
+            
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>📚 Student Attendance Manager</h3>
+                    <p style="font-size: 0.9rem;">Automated Attendance Tracking System</p>
+                </div>
+                <div class="project-body">
+                    <p>Designed and implemented an automated attendance management system for educational institutions with real-time monitoring and analytics.</p>
+                    <div class="tech-tags">
+                        <span class="tag">HTML/CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">LMS Integration</span>
+                    </div>
+                    <p><strong>Key Features:</strong> Real-time monitoring, Risk identification, Academic outcome improvement</p>
+                    <a href="https://github.com/JoruBhavani" class="btn btn-primary" style="font-size: 0.9rem;">View on GitHub</a>
+                </div>
+            </div>
+            
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>🔒 AI Phishing Detection</h3>
+                    <p style="font-size: 0.9rem;">Machine Learning Security System</p>
+                </div>
+                <div class="project-body">
+                    <p>Developed an ML-based system to detect phishing attacks using multimodal analysis of URLs, email content, and web features.</p>
+                    <div class="tech-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">ML</span>
+                        <span class="tag">NLP</span>
+                        <span class="tag">NumPy</span>
+                    </div>
+                    <p><strong>Key Features:</strong> Feature extraction, Pattern detection, Classification accuracy optimization</p>
+                    <a href="https://github.com/JoruBhavani" class="btn btn-primary" style="font-size: 0.9rem;">View on GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="container">
+        <h2>Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>💻 Programming</h3>
+                <p>Python, C, JavaScript, HTML, CSS</p>
+            </div>
+            <div class="skill-card">
+                <h3>🤖 AI/ML</h3>
+                <p>Machine Learning, Deep Learning, NLP, NumPy, Pandas, Scikit-learn</p>
+            </div>
+            <div class="skill-card">
+                <h3>🌐 Web Development</h3>
+                <p>HTML, CSS, JavaScript, Frontend Design, Responsive Development</p>
+            </div>
+            <div class="skill-card">
+                <h3>🗄️ Databases</h3>
+                <p>MySQL, Database Management, Data Structures, Query Optimization</p>
+            </div>
+            <div class="skill-card">
+                <h3>🛠️ Tools & Platforms</h3>
+                <p>Git, GitHub, VS Code, Jupyter Notebook, Streamlit</p>
+            </div>
+            <div class="skill-card">
+                <h3>🧠 Core Competencies</h3>
+                <p>Problem Solving, Data Structures, Software Engineering, Artificial Intelligence</p>
+            </div>
+        </div>
+        
+        <h3 style="margin-top: 3rem; color: #667eea;">Certifications & Achievements</h3>
+        <div class="certification">
+            <strong>🏅 Python (Basic) - HackerRank</strong><br>
+            <span style="color: #666;">Certified in Python fundamentals and programming concepts</span>
+        </div>
+        <div class="certification">
+            <strong>📊 GenAI Powered Data Analytics Job Simulation - Forage</strong><br>
+            <span style="color: #666;">Completed practical AI-powered data analytics training</span>
+        </div>
+        <div class="certification">
+            <strong>🏢 ServiceNow Virtual Internship Program - SmartBridge</strong><br>
+            <span style="color: #666;">Certified in ServiceNow platform and IT service management</span>
+        </div>
+    </section>
+    
+    <!-- Education Section -->
+    <section id="education" class="container">
+        <h2>Education</h2>
+        <div class="education-item">
+            <h3>B.Tech in Computer Science (AI & ML)</h3>
+            <p><strong>Institution:</strong> Sumathi Reddy Institute of Technology for Women, Warangal</p>
+            <p><strong>Duration:</strong> Aug 2023 - Apr 2027</p>
+            <p><strong>CGPA:</strong> 7.35</p>
+        </div>
+        <div class="education-item">
+            <h3>Intermediate in MPC</h3>
+            <p><strong>Institution:</strong> Prime Girls Junior College, Warangal</p>
+            <p><strong>Duration:</strong> August 2021 - April 2023</p>
+            <p><strong>Percentage:</strong> 84%</p>
+        </div>
+        <div class="education-item">
+            <h3>SSC</h3>
+            <p><strong>Institution:</strong> Krishnaveni Talent School, Warangal</p>
+            <p><strong>Completed:</strong> Jun 2020 - Mar 2021</p>
+            <p><strong>GPA:</strong> 10</p>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="container contact-section">
+        <h2>Let's Connect</h2>
+        <p style="font-size: 1.1rem; color: #666; margin-bottom: 2rem;">I'm always interested in hearing about new projects and opportunities. Feel free to reach out!</p>
+        
+        <div class="contact-links">
+            <a href="mailto:jorubhavani31@gmail.com" class="contact-link">📧 Email Me</a>
+            <a href="https://www.linkedin.com/in/joru-bhavani-2504a6316/" target="_blank" class="contact-link">💼 LinkedIn</a>
+            <a href="https://github.com/JoruBhavani" target="_blank" class="contact-link">🐙 GitHub</a>
+        </div>
+        
+        <div style="margin-top: 2rem; padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+            <h3 style="color: #667eea; margin-bottom: 1rem;">Contact Information</h3>
+            <p>📞 <strong>Phone:</strong> +91 8341713693</p>
+            <p>📧 <strong>Email:</strong> jorubhavani31@gmail.com</p>
+            <p>📍 <strong>Location:</strong> Warangal, Telangana, India</p>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Joru Bhavani. All rights reserved. | Passionate about AI, ML & Web Development</p>
+    </footer>
+</body>
+</html>
